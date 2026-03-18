@@ -1,15 +1,13 @@
 const canvas = document.getElementById("canvas");
-let ctx = canvas.getContext("2d");
+const ctx = canvas.getContext("2d");
 
-//Obtiene las dimensiones de la pantalla actual
 const window_height = window.innerHeight;
 const window_width = window.innerWidth;
 
-//El canvas tiene las mismas dimensiones que la pantalla
 canvas.height = window_height;
 canvas.width = window_width;
 
-canvas.style.background = "#ff8";
+let circles = [];
 
 class Circle {
   constructor(x, y, radius, color, text, speed) {
@@ -19,90 +17,88 @@ class Circle {
     this.color = color;
     this.text = text;
 
-    this.speed = speed;
-
-    this.dx = 1 * this.speed;
-    this.dy = 1 * this.speed;
+    this.dx = speed;
+    this.dy = speed;
   }
 
   draw(context) {
     context.beginPath();
 
     context.strokeStyle = this.color;
+    context.lineWidth = 2;
+    context.arc(this.posX, this.posY, this.radius, 0, Math.PI * 2);
+    context.stroke();
+
+    context.fillStyle = this.color;
     context.textAlign = "center";
     context.textBaseline = "middle";
-    context.font = "20px Arial";
+    context.font = "16px Arial";
     context.fillText(this.text, this.posX, this.posY);
 
-    context.lineWidth = 2;
-    context.arc(this.posX, this.posY, this.radius, 0, Math.PI * 2, false);
-    context.stroke();
     context.closePath();
   }
 
- update(context) {
-   this.draw(context);
+  update(context) {
+    this.draw(context);
 
-   // Derecha
-   if (this.posX + this.radius > window_width) {
-     this.posX = window_width - this.radius; // lo regresa al borde
-     this.dx = -this.dx;
-   }
+    // Rebotes con corrección de posición
+    if (this.posX + this.radius > window_width) {
+      this.posX = window_width - this.radius;
+      this.dx *= -1;
+    }
 
-   // Izquierda
-   if (this.posX - this.radius < 0) {
-     this.posX = this.radius;
-     this.dx = -this.dx;
-   }
+    if (this.posX - this.radius < 0) {
+      this.posX = this.radius;
+      this.dx *= -1;
+    }
 
-   // Arriba
-   if (this.posY - this.radius < 0) {
-     this.posY = this.radius;
-     this.dy = -this.dy;
-   }
+    if (this.posY + this.radius > window_height) {
+      this.posY = window_height - this.radius;
+      this.dy *= -1;
+    }
 
-   // Abajo
-   if (this.posY + this.radius > window_height) {
-     this.posY = window_height - this.radius;
-     this.dy = -this.dy;
-   }
+    if (this.posY - this.radius < 0) {
+      this.posY = this.radius;
+      this.dy *= -1;
+    }
 
-   this.posX += this.dx;
-   this.posY += this.dy;
+    this.posX += this.dx;
+    this.posY += this.dy;
   }
 }
 
-/* let arrayCircle=[];
+// 🎯 Generar círculos dinámicamente
+function generateCircles(n) {
+  circles = [];
 
-for(let i=0; i<10;i++){
+  for (let i = 0; i < n; i++) {
+    let radius = Math.floor(Math.random() * 40 + 20);
 
-    let randomX =  Math.random()* window_width;
-    let randomY =  Math.random()* window_height;
-    let randomRadius = Math.floor(Math.random()*100 + 30);
+    let x = Math.random() * (window_width - 2 * radius) + radius;
+    let y = Math.random() * (window_height - 2 * radius) + radius;
 
-    let miCirculo = new Circle(randomX, randomY, randomRadius, 'blue', i+1);
+    let speed = Math.random() * 4 + 1;
 
-    //Agrega el objeto al array
-    arrayCircle.push(miCirculo);
-    arrayCircle[i].draw(ctx);
-} */
+    let color = `hsl(${Math.random() * 360}, 70%, 50%)`;
 
-let randomX = Math.random() * window_width;
-let randomY = Math.random() * window_height;
-let randomRadius = Math.floor(Math.random() * 100 + 30);
+    circles.push(new Circle(x, y, radius, color, i + 1, speed));
+  }
+}
 
-let miCirculo = new Circle(randomX, randomY, randomRadius, "blue", "Tec1", 5);
-miCirculo.draw(ctx);
-
-let miCirculo2 = new Circle(randomX, randomY, randomRadius, "red", "Tec2", 2);
-miCirculo2.draw(ctx);
-
-let updateCircle = function () {
-  requestAnimationFrame(updateCircle);
+// 🎮 Animación
+function animate() {
+  requestAnimationFrame(animate);
   ctx.clearRect(0, 0, window_width, window_height);
-  miCirculo.update(ctx);
-  miCirculo2.update(ctx);
-};
 
-updateCircle();
+  circles.forEach(circle => circle.update(ctx));
+}
 
+// 🎛️ Evento del botón
+document.getElementById("generateBtn").addEventListener("click", () => {
+  const n = parseInt(document.getElementById("numCircles").value);
+  generateCircles(n);
+});
+
+// Inicial
+generateCircles(5);
+animate();

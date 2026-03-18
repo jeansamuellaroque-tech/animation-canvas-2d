@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>POO con Canvas</title>
+  <meta charset="UTF-8">
+  <title>Canvas Círculos</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-    <canvas id="canvas"></canvas>
 
-    <script src="./assets/js/main.js"></script>
+<div class="controls">
+  <label for="numCircles">Cantidad de círculos:</label>
+  <input type="number" id="numCircles" min="1" max="100" value="5">
+  <button id="generateBtn">Generar</button>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script src="./assets/js/main.js"></script>
 </body>
-
 </html>
