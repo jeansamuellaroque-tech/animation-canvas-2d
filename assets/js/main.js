@@ -1,20 +1,19 @@
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
-const window_height = window.innerHeight;
-const window_width = window.innerWidth;
-
-canvas.height = window_height;
-canvas.width = window_width;
-
 let circles = [];
+let canvasWidth = 800;
+let canvasHeight = 500;
 
+canvas.width = canvasWidth;
+canvas.height = canvasHeight;
+
+// 🎯 Clase Circle con efecto glass
 class Circle {
-  constructor(x, y, radius, color, text, speed) {
+  constructor(x, y, radius, text, speed) {
     this.posX = x;
     this.posY = y;
     this.radius = radius;
-    this.color = color;
     this.text = text;
 
     this.dx = speed;
@@ -24,15 +23,27 @@ class Circle {
   draw(context) {
     context.beginPath();
 
-    context.strokeStyle = this.color;
-    context.lineWidth = 2;
+    // Efecto glass en círculo
+    let gradient = context.createRadialGradient(
+      this.posX, this.posY, this.radius * 0.2,
+      this.posX, this.posY, this.radius
+    );
+
+    gradient.addColorStop(0, "rgba(255,255,255,0.6)");
+    gradient.addColorStop(1, "rgba(255,255,255,0.1)");
+
+    context.fillStyle = gradient;
     context.arc(this.posX, this.posY, this.radius, 0, Math.PI * 2);
+    context.fill();
+
+    context.strokeStyle = "rgba(255,255,255,0.4)";
     context.stroke();
 
-    context.fillStyle = this.color;
+    // Texto
+    context.fillStyle = "#fff";
     context.textAlign = "center";
     context.textBaseline = "middle";
-    context.font = "16px Arial";
+    context.font = "14px Arial";
     context.fillText(this.text, this.posX, this.posY);
 
     context.closePath();
@@ -41,9 +52,9 @@ class Circle {
   update(context) {
     this.draw(context);
 
-    // Rebotes con corrección de posición
-    if (this.posX + this.radius > window_width) {
-      this.posX = window_width - this.radius;
+    // Rebotes
+    if (this.posX + this.radius > canvasWidth) {
+      this.posX = canvasWidth - this.radius;
       this.dx *= -1;
     }
 
@@ -52,8 +63,8 @@ class Circle {
       this.dx *= -1;
     }
 
-    if (this.posY + this.radius > window_height) {
-      this.posY = window_height - this.radius;
+    if (this.posY + this.radius > canvasHeight) {
+      this.posY = canvasHeight - this.radius;
       this.dy *= -1;
     }
 
@@ -67,35 +78,39 @@ class Circle {
   }
 }
 
-// 🎯 Generar círculos dinámicamente
+// 🎯 Generar círculos
 function generateCircles(n) {
   circles = [];
 
   for (let i = 0; i < n; i++) {
-    let radius = Math.floor(Math.random() * 40 + 20);
+    let radius = Math.random() * 30 + 20;
 
-    let x = Math.random() * (window_width - 2 * radius) + radius;
-    let y = Math.random() * (window_height - 2 * radius) + radius;
+    let x = Math.random() * (canvasWidth - 2 * radius) + radius;
+    let y = Math.random() * (canvasHeight - 2 * radius) + radius;
 
-    let speed = Math.random() * 4 + 1;
+    let speed = Math.random() * 3 + 1;
 
-    let color = `hsl(${Math.random() * 360}, 70%, 50%)`;
-
-    circles.push(new Circle(x, y, radius, color, i + 1, speed));
+    circles.push(new Circle(x, y, radius, i + 1, speed));
   }
 }
 
 // 🎮 Animación
 function animate() {
   requestAnimationFrame(animate);
-  ctx.clearRect(0, 0, window_width, window_height);
+  ctx.clearRect(0, 0, canvasWidth, canvasHeight);
 
-  circles.forEach(circle => circle.update(ctx));
+  circles.forEach(c => c.update(ctx));
 }
 
-// 🎛️ Evento del botón
-document.getElementById("generateBtn").addEventListener("click", () => {
-  const n = parseInt(document.getElementById("numCircles").value);
+// 🎛️ Controles
+document.getElementById("applyBtn").addEventListener("click", () => {
+  let n = parseInt(document.getElementById("numCircles").value);
+  canvasWidth = parseInt(document.getElementById("canvasWidth").value);
+  canvasHeight = parseInt(document.getElementById("canvasHeight").value);
+
+  canvas.width = canvasWidth;
+  canvas.height = canvasHeight;
+
   generateCircles(n);
 });
 
