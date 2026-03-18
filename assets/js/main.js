@@ -40,33 +40,35 @@ class Circle {
     context.closePath();
   }
 
-  update(context) {
-    //context.clearRect(0, 0, window_width, window_height);
+ update(context) {
+   this.draw(context);
 
-    this.draw(context);
+   // Derecha
+   if (this.posX + this.radius > window_width) {
+     this.posX = window_width - this.radius; // lo regresa al borde
+     this.dx = -this.dx;
+   }
 
-    //Si el círculo supera el margen derecho entonces se mueve a la izquierda
-    if (this.posX + this.radius > window_width) {
-      this.dx = -this.dx;
-    }
+   // Izquierda
+   if (this.posX - this.radius < 0) {
+     this.posX = this.radius;
+     this.dx = -this.dx;
+   }
 
-    //Si el círculo supera el margen izquierdo entonces se mueve a la derecha
-    if (this.posX - this.radius < 0) {
-      this.dx = -this.dx;
-    }
+   // Arriba
+   if (this.posY - this.radius < 0) {
+     this.posY = this.radius;
+     this.dy = -this.dy;
+   }
 
-    //Si el círculo supera el margen superior entonces se mueve hacia abajo
-    if (this.posY - this.radius < 0) {
-      this.dy = -this.dy;
-    }
+   // Abajo
+   if (this.posY + this.radius > window_height) {
+     this.posY = window_height - this.radius;
+     this.dy = -this.dy;
+   }
 
-    //Si el círculo supera el margen inferior entonces se mueve hacia arriba
-    if (this.posY + this.radius > window_height) {
-      this.dy = -this.dy;
-    }
-
-    this.posX += this.dx;
-    this.posY += this.dy;
+   this.posX += this.dx;
+   this.posY += this.dy;
   }
 }
 
