@@ -2,23 +2,74 @@ body {
   margin: 0;
   font-family: Arial, sans-serif;
 
-  /* Fondo bonito */
+  /* Fondo con mejor contraste */
   background: url('../img/fondo.jpeg') no-repeat center center/cover;
   height: 100vh;
+  overflow: hidden;
 }
 
-/* Glassmorphism base */
+/* 🔥 Glassmorphism mejorado */
 .glass {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px); /* Safari */
+
+  border-radius: 15px;
+  border: 1px solid rgba(255,255,255,0.2);
+
+  box-shadow: 
+    0 8px 32px rgba(0,0,0,0.25),
+    inset 0 0 10px rgba(255,255,255,0.1);
+}
+
+/* Navbar más elegante */
+.navbar {
+  backdrop-filter: blur(20px);
+}
+
+/* Canvas estilo glass */
+canvas {
+  border-radius: 20px;
   backdrop-filter: blur(10px);
-  border-radius: 12px;
+
+  background: rgba(255,255,255,0.05);
+
+  box-shadow: 
+    0 8px 32px rgba(0,0,0,0.3),
+    inset 0 0 20px rgba(255,255,255,0.05);
+
   border: 1px solid rgba(255,255,255,0.2);
 }
 
-/* Canvas estilo */
-canvas {
-  border-radius: 15px;
+/* Inputs estilo moderno */
+input, select {
+  background: rgba(255,255,255,0.15) !important;
+  border: none !important;
+  color: white !important;
   backdrop-filter: blur(5px);
-  background: rgba(255,255,255,0.05);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+input::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+/* Labels */
+label {
+  color: white;
+}
+
+/* Botón glass */
+.btn-primary {
+  background: rgba(0, 123, 255, 0.6);
+  border: none;
+  backdrop-filter: blur(5px);
+}
+
+.btn-primary:hover {
+  background: rgba(0, 123, 255, 0.9);
+}
+
+/* Footer */
+footer {
+  backdrop-filter: blur(20px);
 }
